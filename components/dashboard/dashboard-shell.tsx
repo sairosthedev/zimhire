@@ -17,6 +17,7 @@ import {
   Brain,
   Building2,
   Users,
+  GraduationCap,
   type LucideIcon,
 } from "lucide-react"
 import { Brand } from "@/components/brand"
@@ -41,6 +42,7 @@ const seekerNav: NavItem[] = [
   { label: "Applications", href: "/dashboard/applications", icon: Briefcase },
   { label: "Saved Jobs", href: "/dashboard/saved", icon: Bookmark },
   { label: "Career Coach", href: "/dashboard/coach", icon: Brain },
+  { label: "My Courses", href: "/dashboard/courses", icon: GraduationCap },
   { label: "Messages", href: "/dashboard/messages", icon: MessageSquare },
 ]
 

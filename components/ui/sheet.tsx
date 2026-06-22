@@ -23,7 +23,7 @@ function SheetTrigger({
       <SheetPrimitive.Trigger
         data-slot="sheet-trigger"
         render={children}
-        nativeButton={false}
+        nativeButton
         {...props}
       />
     )
@@ -33,7 +33,7 @@ function SheetTrigger({
     <SheetPrimitive.Trigger
       data-slot="sheet-trigger"
       render={render}
-      nativeButton={nativeButton}
+      nativeButton={nativeButton ?? true}
       {...props}
     >
       {children}
@@ -88,6 +88,7 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
+            nativeButton
             render={
               <Button
                 variant="ghost"

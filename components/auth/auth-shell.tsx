@@ -20,8 +20,8 @@ export function AuthShell({
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden flex-col justify-between bg-primary p-12 text-primary-foreground lg:flex">
-        <Brand href="/" className="[&_*]:text-primary-foreground" />
+      <div className="relative hidden flex-col justify-between bg-[#1B4D3E] p-12 text-white lg:flex">
+        <Brand href="/" showTagline variant="onDark" />
         <div>
           <h2 className="text-balance text-3xl font-bold leading-tight">
             Africa&apos;s intelligent employment operating system.
@@ -29,17 +29,17 @@ export function AuthShell({
           <ul className="mt-8 flex flex-col gap-4">
             {highlights.map((h) => (
               <li key={h.text} className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-lg bg-primary-foreground/15">
-                  <h.icon className="size-4.5" />
+                <span className="flex size-9 items-center justify-center rounded-lg bg-white/10">
+                  <h.icon className="size-4.5 text-white" />
                 </span>
-                <span className="text-sm text-primary-foreground/90">
+                <span className="text-sm text-white/90">
                   {h.text}
                 </span>
               </li>
             ))}
           </ul>
         </div>
-        <p className="text-sm text-primary-foreground/70">
+        <p className="text-sm text-white/70">
           Umsebenzi · Basa — connecting talent with opportunity.
         </p>
       </div>

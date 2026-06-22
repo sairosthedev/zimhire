@@ -59,12 +59,15 @@ function Button({
   const classes = cn(buttonVariants({ variant, size, className }))
 
   if (asChild && React.isValidElement(children)) {
+    const rendersNativeButton =
+      typeof children.type === "string" && children.type === "button"
+
     return (
       <ButtonPrimitive
         data-slot="button"
         className={classes}
         render={children}
-        nativeButton={false}
+        nativeButton={rendersNativeButton}
         {...props}
       />
     )
@@ -75,7 +78,7 @@ function Button({
       data-slot="button"
       className={classes}
       render={render}
-      nativeButton={nativeButton}
+      nativeButton={nativeButton ?? true}
       {...props}
     >
       {children}

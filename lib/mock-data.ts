@@ -546,6 +546,8 @@ export type Course = {
   enrolled: number
   rating: number
   certificate: boolean
+  description: string
+  modules: string[]
 }
 
 export type Assessment = {
@@ -786,12 +788,90 @@ export const adminJobs: AdminJob[] = [
 ]
 
 export const courses: Course[] = [
-  { id: "c1", title: "Excel for Finance Professionals", provider: "ZimHire Academy", category: "Finance", duration: "6 hours", level: "Intermediate", enrolled: 2340, rating: 4.7, certificate: true },
-  { id: "c2", title: "Introduction to React & Next.js", provider: "ZimHire Academy", category: "Technology", duration: "12 hours", level: "Beginner", enrolled: 4120, rating: 4.8, certificate: true },
-  { id: "c3", title: "Professional Communication", provider: "British Council ZW", category: "Soft Skills", duration: "4 hours", level: "Beginner", enrolled: 1890, rating: 4.5, certificate: true },
-  { id: "c4", title: "Project Management Fundamentals", provider: "PMI Zimbabwe", category: "Management", duration: "8 hours", level: "Intermediate", enrolled: 980, rating: 4.6, certificate: true },
-  { id: "c5", title: "Data Analysis with Python", provider: "ZimHire Academy", category: "Technology", duration: "16 hours", level: "Advanced", enrolled: 1560, rating: 4.9, certificate: true },
-  { id: "c6", title: "Customer Service Excellence", provider: "ZimHire Academy", category: "Hospitality", duration: "3 hours", level: "Beginner", enrolled: 3210, rating: 4.4, certificate: true },
+  {
+    id: "c1",
+    title: "Excel for Finance Professionals",
+    provider: "ZimHire Academy",
+    category: "Finance",
+    duration: "6 hours",
+    level: "Intermediate",
+    enrolled: 2340,
+    rating: 4.7,
+    certificate: true,
+    description:
+      "Master spreadsheets for budgeting, forecasting and financial reporting — skills every finance role in Zimbabwe demands.",
+    modules: ["Excel essentials", "Pivot tables & lookups", "Financial modelling", "Dashboards & reporting"],
+  },
+  {
+    id: "c2",
+    title: "Introduction to React & Next.js",
+    provider: "ZimHire Academy",
+    category: "Technology",
+    duration: "12 hours",
+    level: "Beginner",
+    enrolled: 4120,
+    rating: 4.8,
+    certificate: true,
+    description:
+      "Learn modern web development with React and Next.js. Build real projects and prepare for junior developer roles.",
+    modules: ["JavaScript refresher", "React fundamentals", "Components & state", "Next.js routing & APIs", "Deploying your app"],
+  },
+  {
+    id: "c3",
+    title: "Professional Communication",
+    provider: "British Council ZW",
+    category: "Soft Skills",
+    duration: "4 hours",
+    level: "Beginner",
+    enrolled: 1890,
+    rating: 4.5,
+    certificate: true,
+    description:
+      "Write clearer emails, present with confidence, and communicate professionally in the workplace.",
+    modules: ["Business writing", "Meetings & presentations", "Active listening", "Cross-cultural communication"],
+  },
+  {
+    id: "c4",
+    title: "Project Management Fundamentals",
+    provider: "PMI Zimbabwe",
+    category: "Management",
+    duration: "8 hours",
+    level: "Intermediate",
+    enrolled: 980,
+    rating: 4.6,
+    certificate: true,
+    description:
+      "Plan, execute and deliver projects on time. Ideal for team leads and aspiring project managers.",
+    modules: ["Project lifecycle", "Scoping & planning", "Risk management", "Stakeholder communication"],
+  },
+  {
+    id: "c5",
+    title: "Data Analysis with Python",
+    provider: "ZimHire Academy",
+    category: "Technology",
+    duration: "16 hours",
+    level: "Advanced",
+    enrolled: 1560,
+    rating: 4.9,
+    certificate: true,
+    description:
+      "Analyse datasets with Python, pandas and visualisation libraries. Build portfolio-ready analysis projects.",
+    modules: ["Python for data", "pandas & NumPy", "Data cleaning", "Visualisation", "Capstone project"],
+  },
+  {
+    id: "c6",
+    title: "Customer Service Excellence",
+    provider: "ZimHire Academy",
+    category: "Hospitality",
+    duration: "3 hours",
+    level: "Beginner",
+    enrolled: 3210,
+    rating: 4.4,
+    certificate: true,
+    description:
+      "Deliver outstanding service across retail, hospitality and call-centre environments.",
+    modules: ["Service mindset", "Handling complaints", "Phone & chat etiquette", "Going the extra mile"],
+  },
 ]
 
 export const assessments: Assessment[] = [
@@ -830,6 +910,10 @@ export const seekerProfile = {
 
 export function getCompany(id: string): Company | undefined {
   return companies.find((c) => c.id === id)
+}
+
+export function getCourse(id: string): Course | undefined {
+  return courses.find((c) => c.id === id)
 }
 
 export function getCompanyJobs(companyName: string): Job[] {
